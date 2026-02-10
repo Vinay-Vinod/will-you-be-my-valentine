@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAYY I LOVE YOU SILLY GOOSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="heart">❤️</div>
+    <div class="container yes-page">
+        <div class="gifs-container yes-gifs">
+            <img src="dance-goose.gif" alt="Dancing Goose" class="dance-gif">
+            <h1 class="title yes-title">YAYY I LOVE YOU SILLY GOOSE!!!! ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</h1>
+            <img src="two_duck_dancing.gif" alt="Two Ducks Dancing" class="dance-gif">
+        </div>
+        <div class="turkish-guy-container">
+            <img src="fat-turkish-guy-dancing-belly-dance.gif" alt="Turkish Guy Dancing" class="dance-gif turkish-guy">
+        </div>
+    </div>
+    <audio id="miaSong" src="MIA - Bad Bunny Sped Up TikTok version.mp3"></audio>
+    <script>
+        const audio = document.getElementById('miaSong');
+        const startTime = 80;  // 1:20
+        const endTime = 99;    // 1:39
+
+        audio.currentTime = startTime;
+
+        // Loop between 1:20 and 1:39
+        audio.addEventListener('timeupdate', () => {
+            if (audio.currentTime >= endTime) {
+                audio.currentTime = startTime;
+            }
+        });
+
+        // Auto-play on page load
+        audio.play().catch(() => {
+            // Browsers block autoplay, so play on first click
+            document.addEventListener('click', () => {
+                audio.currentTime = startTime;
+                audio.play();
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>
+
