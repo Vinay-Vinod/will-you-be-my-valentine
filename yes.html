@@ -25,9 +25,34 @@
             <img src="fat-turkish-guy-dancing-belly-dance.gif" alt="Turkish Guy Dancing" class="dance-gif turkish-guy">
         </div>
     </div>
-    <audio id="miaSong" src="MIA - Bad Bunny Sped Up TikTok version.mp3"></audio>
+    <!-- Tap overlay for mobile -->
+    <div id="tapOverlay" style="
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    ">
+        <div style="
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            font-family: Arial, sans-serif;
+            animation: pulse 1.5s ease-in-out infinite;
+        ">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎵</div>
+            <div>Tap anywhere to play music!</div>
+        </div>
+    </div>
+
+    <audio id="miaSong" src="MIA - Bad Bunny Sped Up TikTok version.mp3" preload="auto" playsinline></audio>
     <script>
         const audio = document.getElementById('miaSong');
+        const overlay = document.getElementById('tapOverlay');
         const startTime = 80;  // 1:20
         const endTime = 99;    // 1:39
 
@@ -40,13 +65,36 @@
             }
         });
 
-        // Auto-play on page load
-        audio.play().catch(() => {
-            // Browsers block autoplay, so play on first click
-            document.addEventListener('click', () => {
-                audio.currentTime = startTime;
-                audio.play();
-            }, { once: true });
+        function startMusic() {
+            audio.currentTime = startTime;
+            audio.play().then(() => {
+                overlay.style.display = 'none';
+            }).catch(() => {
+                // Still blocked, keep overlay visible
+            });
+        }
+
+        // Try autoplay on page load
+        audio.play().then(() => {
+            // Autoplay worked (desktop), hide overlay
+            overlay.style.display = 'none';
+        }).catch(() => {
+            // Autoplay blocked (mobile), show tap overlay
+            overlay.style.display = 'flex';
+
+            // Listen for tap/click anywhere
+            function handleInteraction() {
+                startMusic();
+                overlay.removeEventListener('click', handleInteraction);
+                overlay.removeEventListener('touchend', handleInteraction);
+                document.removeEventListener('click', handleInteraction);
+                document.removeEventListener('touchend', handleInteraction);
+            }
+
+            overlay.addEventListener('click', handleInteraction);
+            overlay.addEventListener('touchend', handleInteraction);
+            document.addEventListener('click', handleInteraction);
+            document.addEventListener('touchend', handleInteraction);
         });
     </script>
 </body>
